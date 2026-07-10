@@ -382,6 +382,139 @@ line-height:1;
 .dropdownMenu a:hover{background:var(--lav);color:var(--purple)}
 @media(max-width:1000px){.links{gap:14px;font-size:14px}}
 
+
+/* V6 native mobile navigation - no JavaScript required */
+.mobileNavDetails{
+  display:none;
+  position:relative;
+  z-index:500;
+}
+.mobileNavDetails summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-width:104px;
+  height:48px;
+  padding:0 16px;
+  border:1px solid rgba(45,35,70,.18);
+  border-radius:999px;
+  background:#fff;
+  color:#15111f;
+  font-size:15px;
+  font-weight:950;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(31,22,48,.10);
+  user-select:none;
+}
+.mobileNavDetails summary::-webkit-details-marker{display:none}
+.mobileNavBars{
+  display:inline-flex;
+  flex-direction:column;
+  gap:4px;
+}
+.mobileNavBars i{
+  display:block;
+  width:20px;
+  height:3px;
+  border-radius:999px;
+  background:#15111f;
+}
+.mobileNavPanel{
+  position:fixed;
+  top:76px;
+  left:12px;
+  right:12px;
+  max-height:calc(100vh - 92px);
+  overflow-y:auto;
+  padding:12px;
+  border:1px solid rgba(45,35,70,.14);
+  border-radius:24px;
+  background:rgba(255,255,255,.99);
+  box-shadow:0 28px 90px rgba(31,22,48,.24);
+  backdrop-filter:blur(18px);
+}
+.mobileNavPanel>a,
+.mobileNavPanel summary{
+  display:flex;
+  width:100%;
+  min-height:52px;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 15px;
+  border:0;
+  border-radius:15px;
+  background:transparent;
+  color:#15111f;
+  font-size:17px;
+  font-weight:900;
+  text-decoration:none;
+  box-shadow:none;
+}
+.mobileNavPanel>a:hover,
+.mobileSubmenu summary:hover,
+.mobileSubmenu a:hover{background:#f4eeff}
+.mobileSubmenu{
+  display:block;
+  border:0;
+}
+.mobileSubmenu summary{
+  cursor:pointer;
+  list-style:none;
+}
+.mobileSubmenu summary::-webkit-details-marker{display:none}
+.mobileSubmenu nav{
+  display:grid;
+  padding:0 0 8px 14px;
+}
+.mobileSubmenu nav a{
+  display:flex;
+  min-height:44px;
+  align-items:center;
+  padding:10px 14px;
+  border-radius:13px;
+  color:#30263f;
+  font-size:15px;
+  font-weight:800;
+  text-decoration:none;
+}
+.mobileMenuCta{
+  margin-top:8px;
+  justify-content:center!important;
+  background:linear-gradient(135deg,#ffe55b,#d4af37)!important;
+}
+@media(max-width:1200px){
+  .nav .links{display:none!important}
+  .nav>.cta{display:none!important}
+  .mobileNavDetails{display:block!important}
+  .nav{
+    min-height:76px;
+    padding:10px 16px!important;
+  }
+  .logo{height:52px!important}
+}
+@media(max-width:700px){
+  .hero{min-height:72vh;padding:64px 18px!important}
+  .heroInner{padding:22px!important;border-radius:26px!important}
+  h1{font-size:clamp(44px,14vw,66px)!important;line-height:.95!important;letter-spacing:-2.5px!important}
+  .hero p{font-size:19px!important}
+  .actions .btn{width:100%}
+  .section{padding:58px 18px!important}
+  .section h2{font-size:clamp(34px,10vw,48px)!important;letter-spacing:-1.5px!important}
+  .lead{font-size:18px!important}
+  .grid6,.quizLayout,.signup,.heroStats,.rhythmGrid,.testimonialGrid,.storyBand,.reportToolsGrid{grid-template-columns:1fr!important}
+  .panel,.signup,.storyBand,.reportToolCard{padding:22px!important}
+  .controls{display:none!important}
+  .scroller{gap:14px!important;overflow-x:auto!important}
+  .card{flex:0 0 82vw!important;max-width:310px!important}
+  .chips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:9px!important;padding-bottom:8px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;padding:12px 16px!important;font-size:15px!important}
+  .storyLauncher{right:12px!important;bottom:12px!important;padding:10px!important}
+  .storyLauncherText{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -403,7 +536,37 @@ line-height:1;
   <a href="https://lifeminuswork.com/brain-teasers/" target="_blank" rel="noopener">Discover Yourself</a>
   <a href="https://lifeminuswork.com/our-favourite-resources/" target="_blank" rel="noopener">Reignite Your Passion!</a>
   <a href="https://lifeminuswork.com/join-us/" target="_blank" rel="noopener">Join Us!</a>
-</div><a class="cta" href="#quiz">Start My Next Chapter</a></nav>
+</div>
+<details class="mobileNavDetails">
+  <summary aria-label="Open navigation menu">
+    <span class="mobileNavBars"><i></i><i></i><i></i></span>
+    <span>MENU</span>
+  </summary>
+  <div class="mobileNavPanel">
+    <a href="https://lifeminuswork.com/" target="_blank" rel="noopener">Home</a>
+    <a href="https://lifeminuswork.com/our-story/" target="_blank" rel="noopener">Our Story</a>
+
+    <details class="mobileSubmenu">
+      <summary>Fresh Takes <span>⌄</span></summary>
+      <nav>
+        <a href="https://lifeminuswork.com/category/exploration/" target="_blank" rel="noopener">Exploration</a>
+        <a href="https://lifeminuswork.com/category/lifeminuswork/" target="_blank" rel="noopener">Life Minus Work</a>
+        <a href="https://lifeminuswork.com/category/purpose/" target="_blank" rel="noopener">Purpose</a>
+        <a href="https://lifeminuswork.com/category/vitality/" target="_blank" rel="noopener">Vitality</a>
+        <a href="https://lifeminuswork.com/category/giving-back/" target="_blank" rel="noopener">Giving Back</a>
+        <a href="https://lifeminuswork.com/category/community/" target="_blank" rel="noopener">Community</a>
+        <a href="https://lifeminuswork.com/category/growth/" target="_blank" rel="noopener">Growth</a>
+      </nav>
+    </details>
+
+    <a href="https://lifeminuswork.com/brain-teasers/" target="_blank" rel="noopener">Discover Yourself</a>
+    <a href="https://lifeminuswork.com/our-favourite-resources/" target="_blank" rel="noopener">Reignite Your Passion!</a>
+    <a href="https://lifeminuswork.com/join-us/" target="_blank" rel="noopener">Join Us!</a>
+    <a class="mobileMenuCta" href="#quiz">Start My Next Chapter</a>
+  </div>
+</details>
+
+<a class="cta" href="#quiz">Start My Next Chapter</a></nav>
 <header class="hero" id="top"><div class="heroVideo"><video autoplay muted loop playsinline><source src="assets/videos/hero-video.mp4" type="video/mp4"></video></div><div class="heroInner reveal"><span class="eyebrow">♾️ Now accepting founding members</span><h1>You’ve made it.<br>Now make it count.</h1><p>You’ve earned the freedom. Life Minus Work helps you turn this next chapter into a richer life of connection, adventure, purpose, learning and wellbeing.</p><div class="actions"><a class="btn primary" href="#quiz">Start My Next Chapter</a><a class="btn secondary" href="#possibilities">Explore Possibilities</a></div></div></header>
 
 <section class="section"><div class="container center reveal"><h2>Build a life you’re excited to wake up to.</h2><p class="lead">The six Life Minus Work pathways create a positive structure for a life of freedom, growth and belonging.</p></div><div class="container grid6 reveal"><div class="tile"><h3>Connect</h3><p>Find people, conversations and shared experiences that feel natural.</p></div><div class="tile"><h3>Explore</h3><p>Try the places and experiences you finally have time to enjoy.</p></div><div class="tile"><h3>Grow</h3><p>Learn something new, challenge yourself and keep expanding.</p></div><div class="tile"><h3>Contribute</h3><p>Share your wisdom, mentor others and stay meaningfully involved.</p></div><div class="tile"><h3>Move & Thrive</h3><p>Support your health, energy and confidence for the years ahead.</p></div><div class="tile"><h3>Belong</h3><p>Find your people, your rhythm and your next community.</p></div></div></section>
