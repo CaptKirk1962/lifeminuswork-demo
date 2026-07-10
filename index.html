@@ -382,6 +382,124 @@ line-height:1;
 .dropdownMenu a:hover{background:var(--lav);color:var(--purple)}
 @media(max-width:1000px){.links{gap:14px;font-size:14px}}
 
+
+/* V6 responsive mobile navigation */
+.mobileMenuBtn{
+  display:none;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:#fff;
+  box-shadow:var(--soft);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:5px;
+  padding:0;
+}
+.mobileMenuBtn span{
+  width:21px;
+  height:3px;
+  border-radius:999px;
+  background:var(--ink);
+  transition:.22s ease;
+}
+.mobileMenuBtn.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.mobileMenuBtn.open span:nth-child(2){opacity:0}
+.mobileMenuBtn.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mobileNav{
+  display:none;
+  position:fixed;
+  top:77px;
+  left:12px;
+  right:12px;
+  z-index:210;
+  max-height:calc(100vh - 96px);
+  overflow-y:auto;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:rgba(255,255,255,.98);
+  backdrop-filter:blur(18px);
+  box-shadow:0 28px 90px rgba(31,22,48,.2);
+}
+.mobileNav.open{display:block}
+.mobileNav a,
+.mobileFreshBtn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  min-height:52px;
+  padding:13px 15px;
+  border:0;
+  border-radius:15px;
+  background:transparent;
+  color:var(--ink);
+  font-size:17px;
+  font-weight:900;
+  text-align:left;
+  text-decoration:none;
+  cursor:pointer;
+}
+.mobileNav a:hover,
+.mobileFreshBtn:hover{background:var(--lav)}
+.mobileFreshMenu{
+  display:none;
+  padding:4px 0 8px 14px;
+}
+.mobileFreshMenu.open{display:block}
+.mobileFreshMenu a{
+  min-height:44px;
+  font-size:15px;
+  font-weight:800;
+  color:var(--ink2);
+}
+.mobileFreshBtn .chevron{transition:.2s ease}
+.mobileFreshBtn.open .chevron{transform:rotate(180deg)}
+.mobileNavCta{
+  margin-top:8px;
+  background:linear-gradient(135deg,var(--gold2),var(--gold))!important;
+  justify-content:center!important;
+}
+@media(max-width:1100px){
+  .links{display:none!important}
+  .mobileMenuBtn{display:flex}
+  .nav>.cta{display:none}
+  .nav{padding:12px 18px}
+  .logo{height:52px}
+}
+@media(max-width:700px){
+  .hero{min-height:72vh;padding:64px 18px}
+  .heroInner{padding:22px;border-radius:26px}
+  h1{font-size:clamp(45px,14vw,66px);line-height:.95;letter-spacing:-2.5px}
+  .hero p{font-size:19px}
+  .actions .btn{width:100%}
+  .section{padding:58px 18px}
+  .section h2{font-size:clamp(34px,10vw,48px);letter-spacing:-1.5px}
+  .lead{font-size:18px}
+  .grid6,.quizLayout,.signup,.heroStats,.rhythmGrid,.testimonialGrid,.storyBand,.reportToolsGrid{grid-template-columns:1fr!important}
+  .panel,.signup,.storyBand,.reportToolCard{padding:22px}
+  .chapter{margin:42px auto}
+  .chapterHead{gap:16px}
+  .chapterHead h3{font-size:27px}
+  .controls{display:none}
+  .scroller{gap:14px;padding-bottom:16px}
+  .card{flex-basis:82vw!important;max-width:310px}
+  .poster{height:118px!important}
+  .activityIcon{font-size:38px!important}
+  .chip{padding:12px 16px;font-size:15px}
+  .chips{gap:9px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px}
+  .chips::-webkit-scrollbar{display:none}
+  .score{grid-template-columns:92px 1fr 38px}
+  .pathwayForm{grid-template-columns:1fr!important}
+  .storyLauncher{right:12px;bottom:12px}
+  .storyLauncherText{display:none}
+  .storyLauncher{padding:10px}
+}
+
 </style>
 </head>
 <body>
@@ -403,7 +521,30 @@ line-height:1;
   <a href="https://lifeminuswork.com/brain-teasers/" target="_blank" rel="noopener">Discover Yourself</a>
   <a href="https://lifeminuswork.com/our-favourite-resources/" target="_blank" rel="noopener">Reignite Your Passion!</a>
   <a href="https://lifeminuswork.com/join-us/" target="_blank" rel="noopener">Join Us!</a>
-</div><a class="cta" href="#quiz">Start My Next Chapter</a></nav>
+</div>
+<button class="mobileMenuBtn" id="mobileMenuBtn" type="button" aria-label="Open navigation" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<a class="cta" href="#quiz">Start My Next Chapter</a>
+</nav>
+<div class="mobileNav" id="mobileNav">
+  <a href="https://lifeminuswork.com/" target="_blank" rel="noopener">Home</a>
+  <a href="https://lifeminuswork.com/our-story/" target="_blank" rel="noopener">Our Story</a>
+  <button class="mobileFreshBtn" id="mobileFreshBtn" type="button">Fresh Takes <span class="chevron">⌄</span></button>
+  <div class="mobileFreshMenu" id="mobileFreshMenu">
+    <a href="https://lifeminuswork.com/category/exploration/" target="_blank" rel="noopener">Exploration</a>
+    <a href="https://lifeminuswork.com/category/lifeminuswork/" target="_blank" rel="noopener">Life Minus Work</a>
+    <a href="https://lifeminuswork.com/category/purpose/" target="_blank" rel="noopener">Purpose</a>
+    <a href="https://lifeminuswork.com/category/vitality/" target="_blank" rel="noopener">Vitality</a>
+    <a href="https://lifeminuswork.com/category/giving-back/" target="_blank" rel="noopener">Giving Back</a>
+    <a href="https://lifeminuswork.com/category/community/" target="_blank" rel="noopener">Community</a>
+    <a href="https://lifeminuswork.com/category/growth/" target="_blank" rel="noopener">Growth</a>
+  </div>
+  <a href="https://lifeminuswork.com/brain-teasers/" target="_blank" rel="noopener">Discover Yourself</a>
+  <a href="https://lifeminuswork.com/our-favourite-resources/" target="_blank" rel="noopener">Reignite Your Passion!</a>
+  <a href="https://lifeminuswork.com/join-us/" target="_blank" rel="noopener">Join Us!</a>
+  <a class="mobileNavCta" href="#quiz">Start My Next Chapter</a>
+</div>
 <header class="hero" id="top"><div class="heroVideo"><video autoplay muted loop playsinline><source src="assets/videos/hero-video.mp4" type="video/mp4"></video></div><div class="heroInner reveal"><span class="eyebrow">♾️ Now accepting founding members</span><h1>You’ve made it.<br>Now make it count.</h1><p>You’ve earned the freedom. Life Minus Work helps you turn this next chapter into a richer life of connection, adventure, purpose, learning and wellbeing.</p><div class="actions"><a class="btn primary" href="#quiz">Start My Next Chapter</a><a class="btn secondary" href="#possibilities">Explore Possibilities</a></div></div></header>
 
 <section class="section"><div class="container center reveal"><h2>Build a life you’re excited to wake up to.</h2><p class="lead">The six Life Minus Work pathways create a positive structure for a life of freedom, growth and belonging.</p></div><div class="container grid6 reveal"><div class="tile"><h3>Connect</h3><p>Find people, conversations and shared experiences that feel natural.</p></div><div class="tile"><h3>Explore</h3><p>Try the places and experiences you finally have time to enjoy.</p></div><div class="tile"><h3>Grow</h3><p>Learn something new, challenge yourself and keep expanding.</p></div><div class="tile"><h3>Contribute</h3><p>Share your wisdom, mentor others and stay meaningfully involved.</p></div><div class="tile"><h3>Move & Thrive</h3><p>Support your health, energy and confidence for the years ahead.</p></div><div class="tile"><h3>Belong</h3><p>Find your people, your rhythm and your next community.</p></div></div></section>
@@ -670,6 +811,59 @@ const sampleBtn=document.getElementById('openSampleReport');const reportModal=do
 
 
 
+
+
+<script>
+(function(){
+  document.addEventListener('DOMContentLoaded', function(){
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const freshBtn = document.getElementById('mobileFreshBtn');
+    const freshMenu = document.getElementById('mobileFreshMenu');
+
+    function closeMobileMenu(){
+      if(menuBtn){
+        menuBtn.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+      }
+      if(mobileNav) mobileNav.classList.remove('open');
+      document.body.style.overflow='';
+    }
+
+    if(menuBtn && mobileNav){
+      menuBtn.addEventListener('click', function(){
+        const open = !mobileNav.classList.contains('open');
+        mobileNav.classList.toggle('open', open);
+        menuBtn.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      });
+    }
+
+    if(freshBtn && freshMenu){
+      freshBtn.addEventListener('click', function(){
+        const open = !freshMenu.classList.contains('open');
+        freshMenu.classList.toggle('open', open);
+        freshBtn.classList.toggle('open', open);
+      });
+    }
+
+    if(mobileNav){
+      mobileNav.querySelectorAll('a').forEach(function(link){
+        link.addEventListener('click', closeMobileMenu);
+      });
+    }
+
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 1100) closeMobileMenu();
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeMobileMenu();
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
