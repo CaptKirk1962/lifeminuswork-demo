@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Minus Work V3 - Flagship Prototype</title>
+<style>
+:root{
+  --ink:#15111f;--ink2:#30263f;--muted:#625a70;--gold:#d4af37;--gold2:#ffe55b;--purple:#5f3f86;--lav:#f4eeff;--lav2:#dfd0f7;--white:#fff;
+  --line:rgba(45,35,70,.14);--shadow:0 26px 80px rgba(31,22,48,.13);--soft:0 10px 32px rgba(31,22,48,.08);--r:28px
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 90% 4%,rgba(212,175,55,.18),transparent 25%),radial-gradient(circle at 7% 0%,rgba(223,208,247,.6),transparent 32%),linear-gradient(180deg,#fff 0%,#f7f1ff 52%,#fffaf0 100%);overflow-x:hidden}
+a{text-decoration:none;color:inherit}button,input{font-family:inherit}
+.nav{position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(18px,5vw,74px);background:rgba(255,255,255,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.logo{height:58px}.links{display:flex;gap:26px;font-weight:850;color:var(--ink2)}.cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:15px 23px;font-weight:950;cursor:pointer;transition:.22s ease}.cta,.btn.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#15111d;box-shadow:0 18px 36px rgba(184,134,11,.24)}.btn.secondary{background:#fff;border:1px solid var(--line);box-shadow:var(--soft)}.btn:hover,.cta:hover{transform:translateY(-3px)}
+.hero{position:relative;min-height:82vh;display:grid;align-items:center;padding:86px clamp(22px,7vw,92px);overflow:hidden}
+.heroVideo{position:absolute;inset:0;background:linear-gradient(135deg,#fff,#f5efff)}.heroVideo video{width:100%;height:100%;object-fit:cover;opacity:.94;transform:scale(1.02);animation:slowZoom 18s ease-in-out infinite alternate}.heroVideo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.72),rgba(255,255,255,.42),rgba(255,255,255,.06))}
+@keyframes slowZoom{to{transform:scale(1.08)}}
+.heroInner{position:relative;z-index:1;max-width:900px;padding:30px;border-radius:34px;background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,255,255,.25));backdrop-filter:blur(3px)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--purple);font-weight:950;box-shadow:var(--soft)}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(50px,7vw,96px);line-height:.94;letter-spacing:-4px;margin:24px 0 22px}.hero p{font-size:clamp(20px,2vw,26px);line-height:1.48;color:var(--ink2);max-width:760px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.section{padding:78px clamp(22px,6vw,88px)}.container{max-width:1240px;margin:0 auto;width:100%}.center{text-align:center}.section h2{font-size:clamp(36px,4.8vw,64px);line-height:1;letter-spacing:-2.5px;margin-bottom:16px}.lead{font-size:21px;line-height:1.55;color:var(--muted);max-width:860px;margin-left:auto;margin-right:auto}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}.tile{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--soft);transition:.22s}.tile:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.tile h3{font-size:23px;margin-bottom:10px}.tile p{color:var(--muted);line-height:1.5;margin:0}
+.quizLayout{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;margin-top:36px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:30px}.badge{display:inline-flex;gap:8px;align-items:center;background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--purple);font-weight:950;font-size:13px;margin-bottom:16px}.progress{height:10px;background:#eee7fb;border-radius:999px;overflow:hidden;margin:16px 0 24px}.progress span{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .35s ease}.choice{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 18px;margin:10px 0;font-size:17px;color:var(--ink);cursor:pointer;transition:.2s ease}.choice:hover,.choice.selected{background:#fff8d9;border-color:var(--gold);transform:translateY(-2px)}.quizTools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}.resetQuiz{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:11px 16px;font-weight:900;cursor:pointer;box-shadow:var(--soft)}
+.profile h3{font-size:30px;margin-bottom:12px}.profile p{font-size:18px;line-height:1.55;color:var(--muted)}.scores{display:grid;gap:14px;margin-top:22px}.score{display:grid;grid-template-columns:120px 1fr 45px;gap:12px;align-items:center;font-weight:900;color:var(--ink2)}.bar{height:10px;background:#eee7fb;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--lav2),var(--gold));border-radius:999px;transition:width .55s ease}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 34px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:13px 21px;color:var(--ink2);font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(31,22,48,.04);transition:.2s ease}.chip.active,.chip:hover{background:var(--ink);color:#fff}
+.chapter{margin:56px auto 60px;max-width:1200px;width:100%;clear:both}.chapterHead{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:28px}.chapterTitleBlock{max-width:780px}.chapterKicker{display:block;color:#b8860b;font-size:12px;font-weight:950;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}.chapterGoldLine{width:76px;height:3px;background:linear-gradient(90deg,#f4d64a,#b8860b);border-radius:999px;margin:0 0 14px}.chapterHead h3{font-size:34px;line-height:1.05;letter-spacing:-1px;margin:0 0 8px}.chapterHead p{font-size:17px;line-height:1.45;color:var(--muted);margin:0}.controls{display:flex;gap:10px}.arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:var(--soft);font-size:26px;font-weight:900;color:var(--ink);cursor:pointer}
+.scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 2px 22px}.scroller::-webkit-scrollbar{height:10px}.scroller::-webkit-scrollbar-track{background:#eee7fb;border-radius:999px}.scroller::-webkit-scrollbar-thumb{background:#c8b7ea;border-radius:999px}
+.card{flex:0 0 255px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--soft);cursor:pointer;transition:.24s ease}.card:hover{transform:translateY(-7px) scale(1.015);box-shadow:var(--shadow)}.poster{height:112px;position:relative;padding:18px;display:flex;align-items:flex-end;background:linear-gradient(135deg,#7b5aa7 0%,#b99be8 62%,#d4b85c 145%);color:#fff;overflow:hidden}.tag{position:relative;z-index:1;display:inline-flex;gap:7px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.26);font-size:11px;font-weight:950;letter-spacing:.01em;backdrop-filter:blur(8px)}
+.icon{
+width:18px;
+height:18px;
+min-width:18px;
+border-radius:50%;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#fff7bf,#d4af37);
+box-shadow:0 4px 10px rgba(184,134,11,.22);
+font-size:10px;
+line-height:1;
+}
+.icon svg{display:none}
+.cardBody{padding:18px}.cardBody h3{font-size:20px;margin-bottom:9px}.cardBody p{color:var(--muted);font-size:15px;line-height:1.42;min-height:58px}.meta{display:flex;justify-content:space-between;color:var(--purple);font-weight:900;font-size:14px}
+.signup{background:linear-gradient(135deg,#fff,#f7f0ff 70%,#fff8d9);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:44px;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}input{width:100%;border:1px solid var(--line);border-radius:999px;background:#fff;padding:17px 18px;font-size:16px;margin:8px 0;color:var(--ink)}
+.storyLauncher{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-radius:999px;padding:12px 16px 12px 12px;box-shadow:0 18px 55px rgba(31,22,48,.18);cursor:pointer}.storyLauncherIcon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe85c,#b8860b);font-size:20px}.storyLauncherText{display:flex;flex-direction:column;line-height:1.05}.storyLauncherText strong{font-size:14px}.storyLauncherText span{font-size:12px;color:var(--muted);margin-top:4px}
+.modal,.storyModal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(23,17,35,.5);backdrop-filter:blur(10px);z-index:100;padding:24px}.modal.open,.storyModal.open{display:flex}.modalBox,.storyModalBox{background:#fff;border-radius:30px;max-width:900px;width:100%;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.28)}.modalHero,.storyModalHeader{background:linear-gradient(135deg,#fff,#f5efff);padding:28px}.modalHero{background:linear-gradient(135deg,#5f3f86,#d4b85c);color:#fff;min-height:210px;display:flex;align-items:flex-end}.modalHero h3{font-size:40px;margin:0}.modalContent,.storyModalFooter{padding:28px}.modalContent p{font-size:19px;line-height:1.55;color:var(--muted)}.close,.storyClose{position:absolute;top:22px;right:22px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:26px;cursor:pointer}.storyVideoWrap{background:#111019}.storyVideoWrap video{display:block;width:100%;max-height:70vh}
+.footer{text-align:center;padding:40px;color:var(--muted)}.footer img{height:60px;margin-bottom:12px}.reveal{opacity:0;transform:translateY(20px);transition:.7s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.links{display:none}.grid6,.quizLayout,.signup{grid-template-columns:1fr}.chapterHead{flex-direction:column}.chapterHead h3{font-size:27px}.card{flex-basis:240px}.score{grid-template-columns:95px 1fr 42px}h1{letter-spacing:-2px}}
+
+/* V3 final polish - accessible activity icons and richer card catalogue */
+.card{flex:0 0 265px !important;}
+.poster{
+  height:122px !important;
+  padding:16px !important;
+  align-items:flex-end !important;
+}
+.tag{
+  padding:7px 12px !important;
+  font-size:12px !important;
+  gap:0 !important;
+}
+.icon{
+  position:absolute !important;
+  right:18px !important;
+  top:16px !important;
+  width:auto !important;
+  height:auto !important;
+  min-width:auto !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  font-size:36px !important;
+  line-height:1 !important;
+  filter:drop-shadow(0 10px 14px rgba(31,22,48,.22)) !important;
+}
+.icon svg{display:none !important;}
+.cardBody h3{font-size:21px !important;}
+.cardBody p{font-size:15px !important;min-height:58px !important;}
+.meta{font-size:14px !important;}
+.personalisedNotice{
+  margin:20px auto 0;
+  max-width:820px;
+  display:none;
+  padding:15px 18px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:rgba(255,255,255,.86);
+  color:var(--ink2);
+  box-shadow:var(--soft);
+  font-weight:750;
+}
+.personalisedNotice strong{color:#b8860b}
+@media(max-width:900px){
+  .card{flex-basis:250px !important;}
+  .icon{font-size:32px !important;}
+}
+
+
+.activityIcon{
+  position:absolute;
+  right:18px;
+  top:14px;
+  font-size:40px;
+  line-height:1;
+  filter:drop-shadow(0 10px 14px rgba(31,22,48,.24));
+}
+.poster .tag{
+  padding:7px 12px !important;
+  font-size:12px !important;
+}
+
+/* Integrated current landing-page attributes */
+.heroStats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;max-width:850px}
+.heroStat{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:20px;padding:16px 14px;box-shadow:var(--soft);backdrop-filter:blur(8px)}
+.heroStat strong{display:block;font-size:24px;color:var(--ink);letter-spacing:-.7px}
+.heroStat span{display:block;margin-top:4px;font-size:13px;color:var(--muted);font-weight:850}
+.rhythmGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.rhythmStep{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--soft);position:relative;overflow:hidden}
+.rhythmStep::before{content:attr(data-step);position:absolute;top:16px;right:18px;font-size:42px;line-height:1;font-weight:950;color:rgba(212,175,55,.22)}
+.rhythmStep h3{font-size:22px;margin-bottom:10px}.rhythmStep p{color:var(--muted);line-height:1.52;margin:0}
+.storyBand{background:linear-gradient(135deg,#fff,#f6efff 65%,#fff8d9);border:1px solid var(--line);border-radius:32px;box-shadow:var(--shadow);padding:42px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.storyBand p{color:var(--muted);font-size:19px;line-height:1.55}
+.testimonialGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.quoteCard{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--soft)}
+.quoteCard p{color:var(--ink2);font-size:17px;line-height:1.55}.quoteCard strong{display:block;margin-top:18px;color:var(--purple)}
+.signup .foundingNote{margin-top:16px;color:var(--muted);font-size:15px;line-height:1.45}
+@media(max-width:900px){.heroStats,.rhythmGrid,.testimonialGrid,.storyBand{grid-template-columns:1fr}}
+
+
+/* V4 clean name + save pathway upgrade */
+.pathwaySave{
+  margin-top:26px;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:linear-gradient(135deg,#fff,#faf7ff);
+  box-shadow:var(--soft);
+}
+.pathwaySave h4{
+  margin:0 0 8px;
+  font-size:22px;
+  color:var(--ink);
+}
+.pathwaySave p{
+  margin:0 0 16px;
+  color:var(--muted);
+  line-height:1.45;
+}
+.pathwayForm{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:10px;
+  align-items:center;
+}
+.pathwayForm input{
+  margin:0;
+  border-radius:999px;
+}
+.pathwaySaved{
+  display:none;
+  margin-top:18px;
+  padding:18px;
+  border-radius:20px;
+  background:#fff8d9;
+  border:1px solid rgba(212,175,55,.28);
+  color:var(--ink2);
+  font-weight:800;
+}
+.topChapters{
+  margin-top:18px;
+  display:grid;
+  gap:10px;
+}
+.topChapter{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:center;
+  padding:12px 14px;
+  border-radius:16px;
+  background:#fff;
+  border:1px solid var(--line);
+}
+.topChapter span:first-child{font-weight:900;color:var(--ink)}
+.topChapter span:last-child{font-weight:950;color:#b8860b}
+@media(max-width:900px){
+  .pathwayForm{grid-template-columns:1fr}
+}
+
+
+.reportSection{background:linear-gradient(135deg,#fff,#f7f0ff 68%,#fff8d9);border:1px solid var(--line);border-radius:32px;box-shadow:var(--shadow);padding:42px;display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.reportPreview{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--soft)}
+.reportMiniTitle{font-size:13px;font-weight:950;letter-spacing:.14em;text-transform:uppercase;color:#b8860b}.reportPreview h3{margin:6px 0 0;font-size:28px}
+.reportPill{display:inline-flex;border-radius:999px;padding:8px 12px;background:var(--lav);color:var(--purple);font-size:13px;font-weight:950}
+.reportList{display:grid;gap:12px;margin:18px 0 0}.reportList div{display:flex;justify-content:space-between;gap:16px;padding:12px 14px;border-radius:16px;background:#faf7ff;font-weight:850}.reportList span:last-child{color:#b8860b;font-weight:950}
+.reportActions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.reportModal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(23,17,35,.58);backdrop-filter:blur(12px)}.reportModal.open{display:flex}
+.reportModalBox{width:min(1120px,100%);height:min(760px,88vh);background:#fff;border-radius:30px;box-shadow:0 40px 140px rgba(0,0,0,.34);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.reportModalHeader{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 22px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#fff,#f7f0ff)}.reportModalHeader h3{margin:0;font-size:22px}
+.reportModal iframe{width:100%;height:100%;border:0;background:#fff}.reportClose{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:24px;cursor:pointer}
+@media(max-width:900px){.reportSection{grid-template-columns:1fr;padding:28px}.reportModalBox{height:86vh}}
+
+/* Report handoff flow - avoids iframe redirect issues */
+.reportHandoff{
+  position:fixed;
+  inset:0;
+  z-index:240;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(21,17,31,.62);
+  backdrop-filter:blur(14px);
+}
+.reportHandoff.open{display:flex}
+.reportHandoffBox{
+  width:min(820px,100%);
+  background:linear-gradient(135deg,#fff,#f7f0ff 72%,#fff8d9);
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:34px;
+  box-shadow:0 40px 150px rgba(0,0,0,.36);
+  padding:34px;
+}
+.reportHandoffTop{
+  display:flex;
+  gap:18px;
+  align-items:flex-start;
+  margin-bottom:18px;
+}
+.reportHandoffIcon{
+  width:58px;
+  height:58px;
+  min-width:58px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  box-shadow:0 16px 36px rgba(184,134,11,.26);
+  font-size:28px;
+}
+.reportHandoff h2{
+  margin:0 0 10px;
+  font-size:clamp(32px,4vw,48px);
+  line-height:1;
+  letter-spacing:-1.5px;
+}
+.reportHandoff p{
+  color:var(--muted);
+  font-size:18px;
+  line-height:1.55;
+}
+.handoffSteps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin:24px 0;
+}
+.handoffStep{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:16px;
+  box-shadow:var(--soft);
+}
+.handoffStep strong{
+  display:block;
+  color:#b8860b;
+  margin-bottom:6px;
+}
+.reportHandoffActions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:24px;
+}
+.reportHandoffActions button,
+.reportHandoffActions a{
+  border-radius:999px;
+  padding:14px 20px;
+  font-weight:950;
+  cursor:pointer;
+  border:0;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.handoffPrimary{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#15111d;
+  box-shadow:0 16px 36px rgba(184,134,11,.24);
+}
+.handoffSecondary{
+  background:#fff;
+  color:var(--ink2);
+  border:1px solid var(--line)!important;
+}
+.handoffReturn{
+  display:none;
+  margin-top:22px;
+  padding:20px;
+  border-radius:22px;
+  background:#fff;
+  border:1px solid rgba(212,175,55,.32);
+}
+.handoffReturn.show{display:block}
+.handoffReturn h3{
+  margin:0 0 8px;
+  font-size:24px;
+}
+@media(max-width:760px){
+  .handoffSteps{grid-template-columns:1fr}
+  .reportHandoffBox{padding:24px}
+  .reportHandoffTop{flex-direction:column}
+}
+
+
+/* Two report tools - fixed safe version */
+.reportToolsGrid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+  margin-top:34px;
+}
+.reportToolCard{
+  background:linear-gradient(135deg,#fff,#faf7ff 72%,#fff8d9);
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:30px;
+  box-shadow:var(--soft);
+  transition:.22s ease;
+}
+.reportToolCard:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.reportToolIcon{
+  width:58px;height:58px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  font-size:28px;
+  box-shadow:0 16px 36px rgba(184,134,11,.24);
+  margin-bottom:18px;
+}
+.reportToolCard h3{font-size:30px;letter-spacing:-.8px;margin-bottom:10px}
+.reportToolCard p{color:var(--muted);font-size:17px;line-height:1.55}
+.reportToolMeta{display:grid;gap:9px;margin:18px 0 22px}
+.reportToolMeta div{display:flex;gap:10px;align-items:flex-start;color:var(--ink2);font-weight:800}
+.reportTimeNote{
+  margin-top:16px;
+  padding:14px 16px;
+  border-radius:18px;
+  background:#fff8d9;
+  border:1px solid rgba(212,175,55,.28);
+  color:var(--ink2);
+  font-size:14px;
+  line-height:1.45;
+  font-weight:800;
+}
+.reportHandoff .toolType{
+  display:inline-flex;
+  padding:8px 12px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid var(--line);
+  color:var(--purple);
+  font-weight:950;
+  margin-bottom:12px;
+}
+@media(max-width:900px){.reportToolsGrid{grid-template-columns:1fr}}
+
+
+/* Restored LifeMinusWork.com style top navigation */
+.nav{gap:22px}
+.links{align-items:center}
+.links a,.dropBtn{position:relative;font-weight:950}
+.links a:hover,.dropBtn:hover{color:var(--purple)}
+.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:3px;border-radius:999px;background:#111}
+.dropdown{position:relative}
+.dropBtn{border:0;background:transparent;color:inherit;cursor:pointer;padding:0;font-size:inherit;font-weight:950}
+.dropdownMenu{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%) translateY(8px);width:240px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 24px 70px rgba(31,22,48,.16);opacity:0;pointer-events:none;transition:.2s ease;z-index:200}
+.dropdown:hover .dropdownMenu,.dropdown:focus-within .dropdownMenu{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.dropdownMenu a{display:block;padding:11px 13px;border-radius:14px;color:var(--ink2);font-weight:850;white-space:nowrap}
+.dropdownMenu a:hover{background:var(--lav);color:var(--purple)}
+@media(max-width:1000px){.links{gap:14px;font-size:14px}}
+
+</style>
+</head>
+<body>
+<nav class="nav"><a href="#top"><img class="logo" src="assets/logos/lmw-logo.svg" alt="Life Minus Work"></a><div class="links">
+  <a class="active" href="https://lifeminuswork.com/" target="_blank" rel="noopener">Home</a>
+  <a href="https://lifeminuswork.com/our-story/" target="_blank" rel="noopener">Our Story</a>
+  <div class="dropdown">
+    <button class="dropBtn" type="button">Fresh Takes</button>
+    <div class="dropdownMenu">
+      <a href="https://lifeminuswork.com/category/exploration/" target="_blank" rel="noopener">Exploration</a>
+      <a href="https://lifeminuswork.com/category/lifeminuswork/" target="_blank" rel="noopener">Life Minus Work</a>
+      <a href="https://lifeminuswork.com/category/purpose/" target="_blank" rel="noopener">Purpose</a>
+      <a href="https://lifeminuswork.com/category/vitality/" target="_blank" rel="noopener">Vitality</a>
+      <a href="https://lifeminuswork.com/category/giving-back/" target="_blank" rel="noopener">Giving Back</a>
+      <a href="https://lifeminuswork.com/category/community/" target="_blank" rel="noopener">Community</a>
+      <a href="https://lifeminuswork.com/category/growth/" target="_blank" rel="noopener">Growth</a>
+    </div>
+  </div>
+  <a href="https://lifeminuswork.com/brain-teasers/" target="_blank" rel="noopener">Discover Yourself</a>
+  <a href="https://lifeminuswork.com/our-favourite-resources/" target="_blank" rel="noopener">Reignite Your Passion!</a>
+  <a href="https://lifeminuswork.com/join-us/" target="_blank" rel="noopener">Join Us!</a>
+</div><a class="cta" href="#quiz">Start My Next Chapter</a></nav>
+<header class="hero" id="top"><div class="heroVideo"><video autoplay muted loop playsinline><source src="assets/videos/hero-video.mp4" type="video/mp4"></video></div><div class="heroInner reveal"><span class="eyebrow">♾️ Now accepting founding members</span><h1>You’ve made it.<br>Now make it count.</h1><p>You’ve earned the freedom. Life Minus Work helps you turn this next chapter into a richer life of connection, adventure, purpose, learning and wellbeing.</p><div class="actions"><a class="btn primary" href="#quiz">Start My Next Chapter</a><a class="btn secondary" href="#possibilities">Explore Possibilities</a></div></div></header>
+
+<section class="section"><div class="container center reveal"><h2>Build a life you’re excited to wake up to.</h2><p class="lead">The six Life Minus Work pathways create a positive structure for a life of freedom, growth and belonging.</p></div><div class="container grid6 reveal"><div class="tile"><h3>Connect</h3><p>Find people, conversations and shared experiences that feel natural.</p></div><div class="tile"><h3>Explore</h3><p>Try the places and experiences you finally have time to enjoy.</p></div><div class="tile"><h3>Grow</h3><p>Learn something new, challenge yourself and keep expanding.</p></div><div class="tile"><h3>Contribute</h3><p>Share your wisdom, mentor others and stay meaningfully involved.</p></div><div class="tile"><h3>Move & Thrive</h3><p>Support your health, energy and confidence for the years ahead.</p></div><div class="tile"><h3>Belong</h3><p>Find your people, your rhythm and your next community.</p></div></div></section>
+
+
+<section class="section" id="how-it-works">
+  <div class="container center reveal">
+    <span class="eyebrow">A simple rhythm</span>
+    <h2>How Life Minus Work helps you begin.</h2>
+    <p class="lead">Start with what you enjoy, discover people and possibilities, then let momentum build naturally.</p>
+  </div>
+  <div class="container rhythmGrid reveal">
+    <div class="rhythmStep" data-step="01"><h3>Tell us what you love</h3><p>Choose the interests, experiences and kind of life you want more of.</p></div>
+    <div class="rhythmStep" data-step="02"><h3>Browse your matches</h3><p>See activities, groups and possibilities that fit your next chapter.</p></div>
+    <div class="rhythmStep" data-step="03"><h3>Show up</h3><p>Join a group, attend an experience or simply start with one small step.</p></div>
+    <div class="rhythmStep" data-step="04"><h3>Share what you know</h3><p>Use your experience, stories and skills to enrich the community.</p></div>
+  </div>
+</section>
+
+<section class="section" id="quiz"><div class="container center reveal"><h2>Find your next chapter pathway.</h2><p class="lead">Answer five positive questions and see how Life Minus Work could personalise the journey.</p></div><div class="container quizLayout"><div class="panel reveal"><span class="badge">✨ Next Chapter Finder</span><h3 id="quizTitle">Loading...</h3><div class="progress"><span id="progress"></span></div><div id="choices"></div><div class="quizTools"><button class="resetQuiz" id="resetQuiz" type="button">Reset quiz</button><span style="color:var(--muted);font-size:14px;font-weight:800">Try another pathway</span></div></div><div class="panel profile reveal"><span class="badge">AI-style preview</span><h3 id="profileTitle">Your Next Chapter Profile</h3><p id="profileText">Choose your answers and this panel will update with a personalised pathway.</p><div class="scores">
+<div class="score"><span>Connect</span><div class="bar"><span id="bConnect" style="--w:64%"></span></div><span id="nConnect">64</span></div>
+<div class="score"><span>Explore</span><div class="bar"><span id="bExplore" style="--w:72%"></span></div><span id="nExplore">72</span></div>
+<div class="score"><span>Grow</span><div class="bar"><span id="bGrow" style="--w:66%"></span></div><span id="nGrow">66</span></div>
+<div class="score"><span>Contribute</span><div class="bar"><span id="bContribute" style="--w:68%"></span></div><span id="nContribute">68</span></div>
+<div class="score"><span>Move</span><div class="bar"><span id="bMove" style="--w:76%"></span></div><span id="nMove">76</span></div>
+<div class="score"><span>Belong</span><div class="bar"><span id="bBelong" style="--w:70%"></span></div><span id="nBelong">70</span></div>
+</div>
+<div class="topChapters" id="topChapters"></div>
+<div class="pathwaySave" id="pathwaySave" style="display:none">
+  <h4>Your personalised roadmap is ready.</h4>
+  <p>Enter your first name and email to save your pathway and return to it anytime.</p>
+  <div class="pathwayForm">
+    <input id="pathwayName" placeholder="First name" aria-label="First name">
+    <input id="pathwayEmail" type="email" placeholder="Email address" aria-label="Email address">
+    <button class="btn primary" id="savePathwayBtn" type="button">Save My Pathway</button>
+  </div>
+  <div class="pathwaySaved" id="pathwaySaved"></div>
+</div></div></div></section>
+
+
+
+
+
+
+<section class="section" id="reflection-report">
+  <div class="container center reveal">
+    <span class="eyebrow">Go deeper</span>
+    <h2>Choose your deeper Life Minus Work report.</h2>
+    <p class="lead">Your quick pathway gives you a starting point. These deeper tools help turn reflection into a practical report you can download, save or have emailed to you.</p>
+  </div>
+
+  <div class="container reportToolsGrid reveal">
+    <div class="reportToolCard">
+      <div class="reportToolIcon">🧭</div>
+      <h3>Reflection Report</h3>
+      <p>Use guided journal prompts to rediscover your themes, strengths, energy patterns, hidden tensions and next-step actions.</p>
+      <div class="reportToolMeta">
+        <div>✓ Archetype and core need</div>
+        <div>✓ Theme snapshot and energy map</div>
+        <div>✓ Personal pledge and 7-day plan</div>
+      </div>
+      <a class="btn primary" href="https://life-minus-work---journal-prompts-to-rediscover-yourself-yex2n.streamlit.app/" target="_blank" rel="noopener">Create Reflection Report</a>
+      <a class="btn secondary" href="assets/reports/sample-reflection-report.pdf" target="_blank" rel="noopener" style="margin-left:8px">Preview Sample</a>
+      <div class="reportTimeNote">This opens in a new tab so your pathway stays here. Report generation can take up to one minute. Once complete, you will have the option to download the report or have it emailed to you.</div>
+    </div>
+
+    <div class="reportToolCard">
+      <div class="reportToolIcon">📊</div>
+      <h3>Readiness Calculator</h3>
+      <p>Assess how ready you feel across the Life Minus Work dimensions and see where your next chapter may need more support.</p>
+      <div class="reportToolMeta">
+        <div>✓ Overall readiness score</div>
+        <div>✓ Identity, connection, vitality, growth, adventure and contribution scores</div>
+        <div>✓ Practical next-step recommendations</div>
+      </div>
+      <a class="btn primary" href="https://life-minus-work-retirement-rediness-calcutator-n6yosigburd9tks.streamlit.app/" target="_blank" rel="noopener">Start Readiness Calculator</a>
+      <a class="btn secondary" href="assets/reports/sample-readiness-report.pdf" target="_blank" rel="noopener" style="margin-left:8px">Preview Sample</a>
+      <div class="reportTimeNote">This opens in a new tab so your pathway stays here. Report generation can take up to one minute. Once complete, you will have the option to download the report or have it emailed to you.</div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section" id="story-proof">
+  <div class="container storyBand reveal">
+    <div>
+      <span class="eyebrow">Real possibilities</span>
+      <h2>This is what the next chapter can look like.</h2>
+      <p>You have earned more than free time.</p>
+      <p>You have earned mornings with purpose, conversations that matter, new places to explore, skills to learn, people to meet and experiences that make life feel full again.</p>
+      <p>Life Minus Work helps turn that possibility into a pathway.</p>
+    </div>
+    <div>
+      <div class="quoteCard">
+        <p>“I thought I was simply stepping away from work. What I found was the space to become curious again - new people, new routines and a life that feels wide open.”</p>
+        <strong>Margaret, demo founding member</strong>
+      </div>
+      <div class="quoteCard" style="margin-top:18px">
+        <p>“The best part wasn’t having more time. It was discovering what to do with it - coffee groups, photography walks and people who were ready for the same kind of chapter.”</p>
+        <strong>David, demo founding member</strong>
+      </div>
+      <div class="quoteCard" style="margin-top:18px">
+        <p>“Life Minus Work made the next stage feel exciting, not uncertain. It gave me a simple place to start.”</p>
+        <strong>Helen, demo founding member</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="possibilities"><div class="container center reveal"><h2>Possibilities chosen just for you.</h2><p class="lead">Not activities. Possible futures. Browse next chapters with Netflix-style rows, quick filters and simple detail cards.</p></div><div class="container reveal"><div class="chips"><button class="chip active" data-filter="all">All</button><button class="chip" data-filter="connect">Connect</button><button class="chip" data-filter="explore">Explore</button><button class="chip" data-filter="grow">Grow</button><button class="chip" data-filter="contribute">Contribute</button><button class="chip" data-filter="move">Move & Thrive</button><button class="chip" data-filter="belong">Belong</button></div><div id="personalisedNotice" class="personalisedNotice"></div><div id="chapters"></div></div></section>
+
+
+<section class="section" id="member-voices">
+  <div class="container center reveal">
+    <span class="eyebrow">Member voices</span>
+    <h2>People are ready for this chapter.</h2>
+    <p class="lead">The most powerful proof is people recognising that this stage of life can be richer, fuller and more connected than they expected.</p>
+  </div>
+  <div class="container testimonialGrid reveal">
+    <div class="quoteCard"><p>“I stopped thinking of this as retirement and started thinking of it as my next adventure.”</p><strong>Liz</strong></div>
+    <div class="quoteCard"><p>“The idea of meeting people around shared interests feels simple, practical and exactly what is missing.”</p><strong>Peter</strong></div>
+    <div class="quoteCard"><p>“It feels optimistic - like a platform for people who still want more.”</p><strong>Anne</strong></div>
+  </div>
+</section>
+
+<section class="section" id="signup"><div class="container signup reveal"><div><span class="eyebrow">Your next chapter starts simply</span><h2>Ready to see what your next chapter could look like?</h2><p class="lead" style="margin-left:0">Become a founding member of the Life Minus Work movement and receive your personalised pathway, curated possibilities and early access to the platform.</p></div><form id="signupForm"><input required placeholder="First name"><input required type="email" placeholder="Email address"><button class="btn primary" style="width:100%" type="submit">Join as a Founding Member</button><p class="foundingNote">No pressure, no commitment - just first access to a better way to enjoy life after full-time work.</p></form></div></section>
+
+<button class="storyLauncher" id="storyLauncher" type="button"><span class="storyLauncherIcon">▶</span><span class="storyLauncherText"><strong>Hear member stories</strong><span>Real transitions. Real joy.</span></span></button>
+<div class="storyModal" id="storyModal"><div class="storyModalBox"><button class="storyClose" id="storyClose">×</button><div class="storyModalHeader"><h3>The Joys of Life After Work</h3><p>Hear people share their transition and what this next chapter has opened up for them.</p></div><div class="storyVideoWrap"><video id="storyVideo" controls preload="metadata"><source src="assets/videos/member-stories.mp4" type="video/mp4"></video></div><div class="storyModalFooter">Place your video at <strong>assets/videos/member-stories.mp4</strong>.</div></div></div>
+<div class="modal" id="modal"><button class="close" id="modalClose">×</button><div class="modalBox"><div class="modalHero"><h3 id="modalTitle"></h3></div><div class="modalContent"><p id="modalDesc"></p><div class="actions"><button class="btn primary">Add to My Journey</button><button class="btn secondary" id="modalClose2">Keep Browsing</button></div></div></div></div>
+
+<div class="reportModal" id="reportModal">
+  <div class="reportModalBox">
+    <div class="reportModalHeader">
+      <h3 id="sampleReportTitle">Sample Life Minus Work Report</h3>
+      <button class="reportClose" id="reportClose" type="button">×</button>
+    </div>
+    <iframe id="sampleReportFrame" src="assets/reports/sample-reflection-report.pdf" title="Sample report"></iframe>
+  </div>
+</div>
+<footer class="footer"><img src="assets/logos/lmw-logo.svg"><p>Life Minus Work V3 prototype.</p></footer>
+
+<script>
+const data=[
+{key:'connect',num:'ONE',title:'Meet Amazing People',sub:'Coffee, dinners, walks and shared interests that make belonging feel natural.',cards:[
+['☕','Connection','Coffee Connections','Relaxed conversation with people in the same life stage.','Gold Coast','Free','connect'],
+['🚶','Health + People','Coastal Walking Club','Walk, talk and meet people without pressure.','Weekly','Easy','connect move'],
+['🍽️','Social','Shared Table Dinner','Good food, fresh stories and a welcoming table.','Monthly','$','connect'],
+['🧳','Travel','Travel Buddy Match','Find others who want to explore the world too.','Online','Match','connect explore'],
+['🎵','Music','Community Choir','Music, laughter and belonging in one place.','Weekly','Fun','connect grow'],
+['🍷','Social','Wine Appreciation Evening','Conversation, tasting and new friendships.','Monthly','Social','connect'],
+['🎲','Fun','Board Game Afternoon','Games, laughter and friendly competition.','Fortnightly','Fun','connect belong']
+]},
+{key:'grow',num:'TWO',title:'Learn Something You’ve Always Wanted To',sub:'New skills, creativity and the pleasure of becoming a beginner again.',cards:[
+['📷','Creative','Photography Walk','See familiar places with a fresh eye.','Beginner','2 hrs','grow explore'],
+['🇮🇹','Travel Skill','Italian for Travel','Learn for pleasure, confidence and future trips.','6 weeks','Online','grow explore'],
+['🤖','Modern Skills','AI for Everyday Life','Stay current and discover what AI can do for you.','Workshop','New','grow contribute'],
+['👨‍🍳','Lifestyle','Cooking Masterclass','Cook, learn, eat and meet people.','Local','Tasty','grow move'],
+['🎨','Creative','Watercolour Painting','A calm, creative class for beginners.','4 weeks','Relaxed','grow'],
+['🎸','Music','Guitar for Beginners','Learn simple songs in a friendly small group.','6 weeks','Fun','grow connect'],
+['💻','Digital','Digital Skills Club','Practical help with phones, apps and online tools.','Weekly','Useful','grow contribute']
+]},
+{key:'explore',num:'THREE',title:'Adventures Worth Talking About',sub:'Trips, nature, discovery and experiences with stories attached.',cards:[
+['⛰️','Travel','Tasmania Escape','Food, walks and wild beauty with a small group.','5 days','Group','explore'],
+['🌸','Travel','Japan in Spring','Culture, food and unforgettable moments.','2026','Waitlist','explore grow'],
+['🤿','Ocean','Scuba Discovery','Try something adventurous in a supportive setting.','Beginner','Ocean','explore move'],
+['🚐','Road Trip','Campervan Weekend','Freedom, scenery and new travel companions.','Weekend','Fun','explore connect'],
+['🚴','Active','Rail Trail Adventure','Gentle cycling, scenery and great stops.','3 days','Active','explore move'],
+['🚢','Cruise','River Cruise Discovery','Explore towns, food and culture from the water.','7 days','Relaxed','explore'],
+['🎈','Bucket List','Hot Air Balloon Morning','A sunrise experience you will talk about for years.','Morning','Special','explore']
+]},
+{key:'contribute',num:'FOUR',title:'Share What You Know',sub:'Mentoring, contribution and ways to make experience matter.',cards:[
+['🤝','Purpose','Become a Mentor','Share your wisdom where it can make a difference.','Flexible','Impact','contribute'],
+['🌱','Direction','Purpose Reset Workshop','Turn freedom into focus and momentum.','Workshop','Guided','contribute grow'],
+['🏠','Community','Community Project Team','Contribute your skills to something visible.','Project','Team','contribute connect'],
+['🎤','Legacy','Teach What You Know','Turn experience into value for others.','Share','Guide','contribute grow'],
+['❤️','Volunteer','Charity Volunteer Match','Find causes where your time and skills can help.','Flexible','Meaningful','contribute belong'],
+['📚','Mentor','Reading Mentor','Help younger readers build confidence and joy.','Weekly','Impact','contribute']
+]},
+{key:'move',num:'FIVE',title:'Move & Thrive',sub:'Build energy, confidence and wellbeing for the years ahead.',cards:[
+['🧘','Mind & Body','Beach Yoga','Stretch, breathe and start the day with energy.','Weekly','Gentle','move'],
+['🏓','Active Social','Pickleball Social','Play, laugh and move in a friendly group.','Beginner','Fun','move connect'],
+['🥗','Vitality','Healthy Cooking Club','Cook together, eat well and feel better.','Monthly','Local','move grow'],
+['💪','Strength','Strength for Life','Build confidence, balance and energy.','Small group','Safe','move'],
+['🚶','Walking','Walking Challenge','A simple, social way to build momentum.','4 weeks','Easy','move connect'],
+['🏊','Water','Aqua Aerobics','Low-impact movement and confidence.','Weekly','Supportive','move']
+]},
+{key:'belong',num:'SIX',title:'Belong Somewhere',sub:'Find your people, your rhythm and a community that feels like home.',cards:[
+['🥐','Belong','Sunday Brunch Circle','A welcoming table for good food and conversation.','Monthly','Warm','belong connect'],
+['📚','Ideas','Book & Ideas Club','Read, talk and connect around great ideas.','Monthly','Curious','belong grow'],
+['🗺️','Local','Local Explorer Group','Discover new places close to home.','Fortnightly','Easy','belong connect'],
+['🫶','Community','Community Table','Feel known, included and part of something.','Weekly','Live','belong contribute'],
+['🎭','Culture','Theatre Group','See a show, share a meal and enjoy culture together.','Monthly','Culture','belong'],
+['❓','Trivia','Trivia Night Team','Join a friendly team for laughter and light competition.','Weekly','Fun','belong']
+]}];
+
+const dimensionNames={connect:'Connect',explore:'Explore',grow:'Grow',contribute:'Contribute',move:'Move & Thrive',belong:'Belong'};
+let latestScores={connect:64,explore:72,grow:66,contribute:68,move:76,belong:70};
+function sortedKeys(scores=latestScores){return Object.keys(scores).sort((a,b)=>scores[b]-scores[a]);}
+function renderChapters(priority='all'){
+  const el=document.getElementById('chapters'); if(!el) return;
+  let order=[...data];
+  if(priority!=='all') order.sort((a,b)=>(a.key===priority?-1:b.key===priority?1:0));
+  else order.sort((a,b)=>sortedKeys().indexOf(a.key)-sortedKeys().indexOf(b.key));
+  el.innerHTML=order.map(ch=>`<div class="chapter"><div class="chapterHead"><div class="chapterTitleBlock"><span class="chapterKicker">CHAPTER ${ch.num}</span><div class="chapterGoldLine"></div><h3>${ch.title}</h3><p>${ch.sub}</p></div><div class="controls"><button class="arrow" data-dir="-1" type="button">‹</button><button class="arrow" data-dir="1" type="button">›</button></div></div><div class="scroller">${[...ch.cards].sort((a,b)=>priority==='all'?0:((a[6].includes(priority)?0:1)-(b[6].includes(priority)?0:1))).map(c=>`<article class="card" data-cat="${c[6]}" data-title="${c[2]}" data-desc="${c[3]}"><div class="poster"><span class="activityIcon">${c[0]}</span><span class="tag">${c[1]}</span></div><div class="cardBody"><h3>${c[2]}</h3><p>${c[3]}</p><div class="meta"><span>${c[4]}</span><span>${c[5]}</span></div></div></article>`).join('')}</div></div>`).join('');
+  bindArrows(); bindCards();
+}
+function bindArrows(){document.querySelectorAll('.arrow').forEach(b=>b.onclick=()=>b.closest('.chapter').querySelector('.scroller').scrollBy({left:Number(b.dataset.dir)*650,behavior:'smooth'}));}
+function bindCards(){const modal=document.getElementById('modal');document.querySelectorAll('.card').forEach(card=>card.onclick=()=>{document.getElementById('modalTitle').textContent=card.dataset.title;document.getElementById('modalDesc').textContent=card.dataset.desc;modal.classList.add('open')});}
+
+const questions=[
+{title:"Which sounds like your perfect Tuesday?",answers:[
+["Coffee by the ocean with interesting people",{connect:3,belong:2,grow:1}],
+["A scenic walk or outdoor adventure",{explore:3,move:2,connect:1}],
+["Learning something completely new",{grow:3,explore:1,contribute:1}],
+["Helping someone achieve something",{contribute:3,belong:1,connect:1}],
+["A class that leaves you energised",{move:3,grow:1,connect:1}],
+["Brunch with people who know your name",{belong:3,connect:2}]
+]},
+{title:"What gives you the biggest sense of fulfilment?",answers:[
+["Meeting new people",{connect:3,belong:1}],["Exploring new places",{explore:3,grow:1}],["Learning",{grow:3}],["Giving back",{contribute:3,belong:1}],["Feeling healthier",{move:3}],["Being part of a community",{belong:3,connect:1}]
+]},
+{title:"What would you most like more of?",answers:[
+["Connection",{connect:3,belong:2}],["Adventure",{explore:3,move:1}],["Purpose",{contribute:3,grow:1}],["Vitality",{move:3}],["Belonging",{belong:3,connect:1}],["Growth",{grow:3}]
+]},
+{title:"If you had tomorrow completely free, what would you choose?",answers:[
+["A long lunch with new friends",{connect:3,belong:2}],["A day trip somewhere beautiful",{explore:3}],["A creative workshop",{grow:3,connect:1}],["A mentoring session",{contribute:3}],["A wellness morning",{move:3}],["A local club night",{belong:3,connect:1}]
+]},
+{title:"One year from now, what would make you happiest?",answers:[
+["I built wonderful friendships",{connect:3,belong:2}],["I travelled more",{explore:3}],["I kept learning",{grow:3}],["I inspired others",{contribute:3}],["I stayed healthy and active",{move:3}],["I found my community",{belong:3,connect:1}]
+]},
+{title:"Which statement feels most like you today?",answers:[
+["I need more people around me.",{connect:3,belong:1}],["I want more adventure.",{explore:3}],["I miss learning.",{grow:3}],["I want to make a difference.",{contribute:3}],["I want to feel healthier.",{move:3}],["I'm looking for where I belong.",{belong:3,connect:1}]
+]}];
+
+let qi=0;
+let rawScores={connect:0,explore:0,grow:0,contribute:0,move:0,belong:0};
+const title=document.getElementById('quizTitle'), prog=document.getElementById('progress'), choices=document.getElementById('choices');
+function addScores(points){Object.entries(points).forEach(([k,v])=>rawScores[k]+=v);}
+function renderQ(){if(!title)return;title.textContent=questions[qi].title;prog.style.width=((qi+1)/questions.length*100)+'%';choices.innerHTML='';questions[qi].answers.forEach(([label,points])=>{const b=document.createElement('button');b.className='choice';b.type='button';b.textContent=label;b.onclick=()=>{addScores(points);b.classList.add('selected');setTimeout(()=>qi<questions.length-1?(qi++,renderQ()):finishQ(),220)};choices.appendChild(b);});}
+function normaliseScores(){const vals=Object.values(rawScores), max=Math.max(...vals,1);let out={};Object.keys(rawScores).forEach(k=>out[k]=Math.max(48,Math.round(54+(rawScores[k]/max)*42)));return out;}
+function setScore(k,v){const id={connect:'Connect',explore:'Explore',grow:'Grow',contribute:'Contribute',move:'Move',belong:'Belong'}[k];const b=document.getElementById('b'+id), n=document.getElementById('n'+id); if(b)b.style.width=v+'%'; if(n)n.textContent=v;}
+function renderTopChapters(){const el=document.getElementById('topChapters'); if(!el)return; const top=sortedKeys().slice(0,3); el.innerHTML=top.map((k,i)=>`<div class="topChapter"><span>${i+1}. ${dimensionNames[k]}</span><span>${latestScores[k]}%</span></div>`).join('');}
+function finishQ(){latestScores=normaliseScores(); Object.entries(latestScores).forEach(([k,v])=>setScore(k,v)); const top=sortedKeys().slice(0,3); document.getElementById('profileTitle').textContent='Your Life Minus Work Pathway'; document.getElementById('profileText').textContent=`Your strongest opportunities are ${top.map(k=>dimensionNames[k]).join(', ')}. We have reordered the experiences below to reflect what matters most to you.`; choices.innerHTML='<a class="btn primary" href="#possibilities">Show My Personalised Possibilities</a>'; title.textContent='Your pathway is ready'; renderTopChapters(); document.getElementById('pathwaySave').style.display='block'; setFilter(top[0]);}
+function resetQuiz(){qi=0; rawScores={connect:0,explore:0,grow:0,contribute:0,move:0,belong:0}; latestScores={connect:64,explore:72,grow:66,contribute:68,move:76,belong:70};Object.entries(latestScores).forEach(([k,v])=>setScore(k,v));document.getElementById('profileTitle').textContent='Your Next Chapter Profile';document.getElementById('profileText').textContent='Choose your answers and this panel will update with a personalised pathway.';document.getElementById('topChapters').innerHTML='';document.getElementById('pathwaySave').style.display='none';document.getElementById('pathwaySaved').style.display='none';setFilter('all');renderQ();}
+function setFilter(f){document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===f||(f==='all'&&c.dataset.filter==='all')));renderChapters(f);document.querySelectorAll('.card').forEach(card=>card.style.display=(f==='all'||card.dataset.cat.includes(f))?'':'none');document.querySelectorAll('.chapter').forEach(ch=>ch.style.display=[...ch.querySelectorAll('.card')].some(c=>c.style.display!=='none')?'':'none');const note=document.getElementById('personalisedNotice');if(note){if(f==='all'){note.style.display='none'}else{note.innerHTML=`<strong>Personalised for ${dimensionNames[f]||f}:</strong> the experience rows have been reordered so the most relevant possibilities appear first.`;note.style.display='block';}}}
+
+document.addEventListener('DOMContentLoaded',()=>{
+renderChapters('all'); renderQ();
+document.getElementById('resetQuiz').onclick=resetQuiz;
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>setFilter(c.dataset.filter));
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const modal=document.getElementById('modal');function closeM(){modal.classList.remove('open')}document.getElementById('modalClose').onclick=closeM;document.getElementById('modalClose2').onclick=closeM;modal.onclick=e=>{if(e.target===modal)closeM()};
+const sm=document.getElementById('storyModal'),sv=document.getElementById('storyVideo');document.getElementById('storyLauncher').onclick=()=>{sm.classList.add('open');if(sv){sv.muted=false;sv.volume=1;sv.play().catch(()=>{})}};document.getElementById('storyClose').onclick=()=>{sm.classList.remove('open');if(sv)sv.pause()};sm.onclick=e=>{if(e.target===sm){sm.classList.remove('open');if(sv)sv.pause()}};
+document.getElementById('savePathwayBtn').onclick=()=>{const name=document.getElementById('pathwayName').value.trim()||'there';const saved=document.getElementById('pathwaySaved');saved.innerHTML=`Congratulations, ${name}. Your Life Minus Work pathway has been saved in this prototype.`;saved.style.display='block';};
+document.getElementById('signupForm').onsubmit=e=>{e.preventDefault();e.currentTarget.innerHTML='<div class="tile"><h3>Welcome to your next chapter.</h3><p>Your founding member request has been captured in this prototype.</p></div>'};
+});
+const sampleBtn=document.getElementById('openSampleReport');const reportModal=document.getElementById('reportModal');const reportClose=document.getElementById('reportClose');if(sampleBtn&&reportModal)sampleBtn.addEventListener('click',()=>reportModal.classList.add('open'));if(reportClose&&reportModal)reportClose.addEventListener('click',()=>reportModal.classList.remove('open'));if(reportModal)reportModal.addEventListener('click',e=>{if(e.target===reportModal)reportModal.classList.remove('open')});
+</script>
+
+
+
+
+
+
+</body>
+</html>
